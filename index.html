@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+        <title>مزرعتي</title>
+        <meta name="description" content="لعبة مزرعة وقرية: ازرع واحصد وابنِ قريتك." />
+        <meta name="theme-color" content="#f4efec" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="مزرعتي" />
+        <link rel="manifest" href="./manifest.webmanifest" />
+        <link rel="icon" href="./icons/icon-192.png" sizes="192x192" />
+        <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+        <link rel="stylesheet" href="./app.css" />
+    </head>
+    <body>
+        <div id="root"></div>
+        <pre id="selftest" hidden></pre>
+        <script src="./app.js" defer></script>
+        <script>
+            // Registered from a tiny inline bootstrap so a failed script never
+            // blocks the service worker; the app itself is cached on first load.
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('./sw.js').catch(function () {});
+                });
+            }
+
+            // Diagnostics used during development: open the app with ?selftest=1.
+            if (location.search.indexOf('selftest') >= 0) {
+                var lines = [];
+                var done = function () {
+                    document.getElementById('selftest').textContent = lines.join('\n');
+                };
+                fetch('./manifest.webmanifest')
+                    .then(function (r) { lines.push('manifest ' + r.status + ' ' + r.headers.get('content-type')); })
+                    .catch(function (e) { lines.push('manifest error ' + e); })
+                    .then(function () {
+                        try {
+                            localStorage.setItem('probe', '1');
+                            lines.push('localStorage ' + localStorage.getItem('probe'));
+                            localStorage.removeItem('probe');
+                        } catch (e) {
+                            lines.push('localStorage error ' + e);
+                        }
+                        if ('serviceWorker' in navigator) {
+                            navigator.serviceWorker.getRegistration().then(function (reg) {
+                                lines.push('sw ' + (reg ? 'registered ' + (reg.active ? 'active' : 'pending') : 'none'));
+                                done();
+                            });
+                        } else {
+                            lines.push('sw unsupported');
+                            done();
+                        }
+                    });
+            }
+        </script>
+    </body>
+</html>

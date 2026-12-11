@@ -1,0 +1,8 @@
+{
+  "name": "mazraati",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/main.tsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=app.js"
+  }
+}
