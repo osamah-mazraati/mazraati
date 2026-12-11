@@ -235,7 +235,7 @@ function Tomato({ stage }: { stage: Stage }) {
                         cx={f.x}
                         cy={f.y}
                         r={f.r}
-                        fill={ripe ? C.red : '#8ed167'}
+                        fill={ripe ? C.red : '#c2e88a'}
                         stroke={INK}
                         strokeWidth={SW}
                     />
@@ -364,7 +364,7 @@ function Corn({ stage }: { stage: Stage }) {
                         width={ripe ? 12 : 8}
                         height={ripe ? 21 : 15}
                         rx={ripe ? 6 : 4}
-                        fill={ripe ? C.gold : '#8ed167'}
+                        fill={ripe ? C.gold : '#b7e08a'}
                         stroke={INK}
                         strokeWidth={SW}
                     />
