@@ -12,7 +12,7 @@ import { C, INK } from './palette';
 export type Stage = 0 | 1 | 2 | 3;
 
 const SW = 1.8;
-const STAGE_SCALE = [0.7, 0.83, 0.94, 1.06];
+const STAGE_SCALE = [0.76, 0.87, 0.96, 1.06];
 
 /** A pointed leaf with a centre vein, drawn pointing right from its origin. */
 function Leaf({
@@ -87,7 +87,7 @@ const blade = (rx: number, tx: number, ty: number, bend: number) =>
 
 function Wheat({ stage }: { stage: Stage }) {
     if (stage <= 1) {
-        const up = stage === 0 ? 40 : 30;
+        const up = stage === 0 ? 33 : 25;
         const blades: [number, number, number, number][] =
             stage === 0
                 ? [
@@ -109,7 +109,7 @@ function Wheat({ stage }: { stage: Stage }) {
                         key={i}
                         d={blade(rx, tx, ty, bend)}
                         stroke={i === 0 ? C.greenDark : C.green}
-                        strokeWidth={i === 0 ? 3.4 : 2.8}
+                        strokeWidth={i === 0 ? 3.8 : 3.2}
                     />
                 ))}
             </g>
@@ -160,7 +160,7 @@ function Carrot({ stage }: { stage: Stage }) {
             : stage === 1
               ? [-152, -110, -70, -28]
               : [-160, -124, -90, -56, -20];
-    const len = stage === 0 ? 12 : stage === 1 ? 17 : 21;
+    const len = stage === 0 ? 15 : stage === 1 ? 18 : 21;
 
     return (
         <g>
@@ -205,8 +205,8 @@ function Tomato({ stage }: { stage: Stage }) {
             : stage === 1
               ? [-155, -115, -65, -25]
               : [-165, -128, -95, -58, -18];
-    const len = stage === 0 ? 12 : stage === 1 ? 16 : 20;
-    const top = stage === 0 ? 48 : 45;
+    const len = stage === 0 ? 15 : stage === 1 ? 19 : 22;
+    const top = stage === 0 ? 44 : 41;
     const ripe = stage === 3;
 
     const fruits =
@@ -214,13 +214,13 @@ function Tomato({ stage }: { stage: Stage }) {
             ? []
             : stage === 2
               ? [
-                    { x: 24, y: 39, r: 5 },
-                    { x: 41, y: 41, r: 4.6 },
+                    { x: 24, y: 36, r: 5 },
+                    { x: 41, y: 38, r: 4.6 },
                 ]
               : [
-                    { x: 22, y: 38, r: 6.4 },
-                    { x: 41, y: 41, r: 5.6 },
-                    { x: 32, y: 31, r: 6.6 },
+                    { x: 21, y: 35, r: 6.4 },
+                    { x: 42, y: 38, r: 5.6 },
+                    { x: 32, y: 27, r: 6.6 },
                 ];
 
     return (
@@ -290,7 +290,7 @@ function Strawberry({ stage }: { stage: Stage }) {
             : stage === 1
               ? [-160, -120, -60, -20]
               : [-168, -136, -104, -76, -44, -12];
-    const len = stage === 0 ? 11 : stage === 1 ? 15 : 17;
+    const len = stage === 0 ? 14 : stage === 1 ? 16 : 17;
 
     return (
         <g>
@@ -340,8 +340,8 @@ function Strawberry({ stage }: { stage: Stage }) {
 }
 
 function Corn({ stage }: { stage: Stage }) {
-    const top = stage === 0 ? 38 : stage === 1 ? 28 : 13;
-    const leafLen = stage === 0 ? 12 : stage === 1 ? 17 : 24;
+    const top = stage === 0 ? 33 : stage === 1 ? 25 : 13;
+    const leafLen = stage === 0 ? 15 : stage === 1 ? 19 : 24;
     const ripe = stage === 3;
 
     return (
@@ -408,7 +408,8 @@ function Pumpkin({ stage }: { stage: Stage }) {
                 strokeWidth="2.4"
                 strokeLinecap="round"
             />
-            <Leaf x={15} y={52} len={stage === 0 ? 11 : 15} rot={-158} fill={C.green} />
+            <Leaf x={16} y={52} len={stage === 0 ? 14 : 16} rot={-158} fill={C.green} />
+            {stage === 0 ? <Leaf x={24} y={52} len={10} rot={-32} fill={C.greenLight} /> : null}
             {stage >= 1 ? <Leaf x={49} y={51} len={stage === 1 ? 14 : 17} rot={-22} fill={C.greenLight} /> : null}
             {stage >= 1 ? <Leaf x={23} y={50} len={stage === 1 ? 12 : 15} rot={-132} fill={C.greenLight} /> : null}
             {stage >= 2 ? (

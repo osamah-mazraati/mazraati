@@ -402,6 +402,10 @@ button { font-family: inherit; }
 
 .farm-stat { font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 
+@media (min-width: 380px) {
+    :root { --tile-art: 54px; }
+}
+
 @media (min-width: 768px) {
     .farm-shell { gap: 18px; }
     .farm-tile-strong { font-size: 13px; }
