@@ -1,2 +1,4 @@
 node_modules/
+source/app.js
+source/app.css
 .DS_Store
