@@ -169,8 +169,8 @@ export function canUpgradeBuilding(building: BuildingState): boolean {
 export function upcomingUnlocks(level: number): string[] {
     const nextLevel = level + 1;
     const labels = [
-        ...CROPS.filter((crop) => crop.level === nextLevel).map((crop) => `بذور ${crop.name} ${crop.emoji}`),
-        ...BUILDINGS.filter((building) => building.level === nextLevel).map((building) => `${building.name} ${building.emoji}`),
+        ...CROPS.filter((crop) => crop.level === nextLevel).map((crop) => `بذور ${crop.name}`),
+        ...BUILDINGS.filter((building) => building.level === nextLevel).map((building) => `${building.name}`),
         ...(PLOT_UNLOCKS.some((unlock, index) => index > 0 && unlock.level === nextLevel) ? ['أرض جديدة في المزرعة'] : []),
     ];
     return labels;

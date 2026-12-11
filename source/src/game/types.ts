@@ -30,7 +30,6 @@ export type QuestMetric =
 export interface Crop {
     id: CropId;
     name: string;
-    emoji: string;
     /** Coins it costs to plant one seed. */
     cost: number;
     /** Coins you get when you harvest it. */
@@ -47,7 +46,6 @@ export interface Crop {
 export interface BuildingDef {
     id: BuildingId;
     name: string;
-    emoji: string;
     /** Coins to build it. */
     cost: number;
     /** Coins per payout at level 1. */

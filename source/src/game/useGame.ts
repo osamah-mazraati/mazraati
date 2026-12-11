@@ -127,7 +127,7 @@ export function useGame() {
             plot.crop = crop.id;
             plot.plantedAt = Date.now();
             draft.stats.plants += 1;
-            return `زرعت ${crop.name} ${crop.emoji}`;
+            return `زرعت ${crop.name}`;
         });
     }
 
@@ -161,7 +161,7 @@ export function useGame() {
             plot.crop = null;
             plot.plantedAt = null;
             draft.stats.harvests += 1;
-            return `+${coinsText(crop.sell)} ${crop.emoji}`;
+            return `+${coinsText(crop.sell)}`;
         });
     }
 
@@ -209,7 +209,7 @@ export function useGame() {
             draft.xp += def.xp;
             draft.town[tile] = { id: def.id, level: 1, lastCollect: Date.now() };
             draft.stats.builds += 1;
-            return `بنيت ${def.name} ${def.emoji}`;
+            return `بنيت ${def.name}`;
         });
     }
 
@@ -228,7 +228,7 @@ export function useGame() {
                 status.cycles >= MAX_STORED_PAYOUTS
                     ? Date.now() - ((Date.now() - building.lastCollect) % periodMs)
                     : building.lastCollect + status.cycles * periodMs;
-            return `+${coinsText(status.gain)} ${def.emoji}`;
+            return `+${coinsText(status.gain)}`;
         });
     }
 

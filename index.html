@@ -5,18 +5,60 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
         <title>مزرعتي</title>
         <meta name="description" content="لعبة مزرعة وقرية: ازرع واحصد وابنِ قريتك." />
-        <meta name="theme-color" content="#f4efec" />
+        <meta name="theme-color" content="#fff7e8" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="مزرعتي" />
         <link rel="manifest" href="./manifest.webmanifest" />
-        <link rel="icon" href="./icons/icon-192.png" sizes="192x192" />
-        <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+        <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+        <link
+            rel="apple-touch-startup-image"
+            href="./icons/splash.png"
+            media="(device-width: 390px) and (device-height: 844px)"
+        />
         <link rel="stylesheet" href="./app.css" />
+        <style>
+            /* Shown until the game paints; lives here so it needs no bundle. */
+            html,
+            body {
+                margin: 0;
+                background: #fff7e8;
+            }
+            .boot {
+                min-height: 100vh;
+                min-height: 100dvh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                background: linear-gradient(180deg, #fff8ea 0%, #fdefd6 100%);
+            }
+            .boot-logo {
+                width: 96px;
+                height: 96px;
+                display: block;
+                border-radius: 22px;
+                box-shadow: 0 6px 0 rgba(74, 53, 39, 0.12);
+            }
+            .boot-title {
+                margin: 0;
+                font-size: 20px;
+                font-weight: 700;
+                color: #4a3527;
+                font-family: "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+            }
+        </style>
     </head>
     <body>
-        <div id="root"></div>
+        <div id="root">
+            <div class="boot">
+                <img class="boot-logo" src="./icons/icon.svg" alt="" width="96" height="96" />
+                <p class="boot-title">مزرعتي</p>
+            </div>
+        </div>
         <pre id="selftest" hidden></pre>
         <script src="./app.js" defer></script>
         <script>

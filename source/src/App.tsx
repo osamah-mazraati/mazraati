@@ -1,16 +1,18 @@
 import { useState } from 'react';
+import type { ReactElement } from 'react';
 import { useGame } from './game/useGame';
 import { Hud } from './ui/Hud';
 import { FarmTab } from './ui/FarmTab';
 import { TownTab } from './ui/TownTab';
 import { QuestsTab } from './ui/QuestsTab';
+import { FarmTabIcon, QuestsTabIcon, TownTabIcon } from './art/icons';
 
 type Tab = 'farm' | 'town' | 'quests';
 
-const TABS: { id: Tab; label: string }[] = [
-    { id: 'farm', label: 'المزرعة' },
-    { id: 'town', label: 'القرية' },
-    { id: 'quests', label: 'المهام' },
+const TABS: { id: Tab; label: string; Icon: (props: { className?: string }) => ReactElement }[] = [
+    { id: 'farm', label: 'المزرعة', Icon: FarmTabIcon },
+    { id: 'town', label: 'القرية', Icon: TownTabIcon },
+    { id: 'quests', label: 'المهام', Icon: QuestsTabIcon },
 ];
 
 export function App() {
@@ -20,8 +22,11 @@ export function App() {
     return (
         <div className="app">
             <header className="app-head">
-                <h1 className="app-title">مزرعتي</h1>
-                <p className="app-sub">لعبة مزرعة وقرية</p>
+                <img className="app-mark" src="./icons/icon.svg" alt="" width={44} height={44} />
+                <div>
+                    <h1 className="app-title">مزرعتي</h1>
+                    <p className="app-sub">لعبة مزرعة وقرية</p>
+                </div>
             </header>
 
             <div className="farm-shell">
@@ -38,6 +43,7 @@ export function App() {
                             aria-selected={tab === item.id}
                             onClick={() => setTab(item.id)}
                         >
+                            <item.Icon className="tab-icon" />
                             {item.label}
                         </button>
                     ))}

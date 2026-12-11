@@ -31,21 +31,21 @@ export const MAX_BUILDING_LEVEL = 5;
 export const MAX_STORED_PAYOUTS = 8;
 
 export const CROPS: Crop[] = [
-    { id: 'wheat', name: 'قمح', emoji: '🌾', cost: 6, sell: 14, xp: 4, grow: 20, level: 1 },
-    { id: 'carrot', name: 'جزر', emoji: '🥕', cost: 15, sell: 38, xp: 9, grow: 60, level: 1 },
-    { id: 'tomato', name: 'طماطم', emoji: '🍅', cost: 30, sell: 80, xp: 18, grow: 180, level: 2 },
-    { id: 'strawberry', name: 'فراولة', emoji: '🍓', cost: 60, sell: 175, xp: 34, grow: 480, level: 3 },
-    { id: 'corn', name: 'ذرة', emoji: '🌽', cost: 110, sell: 330, xp: 60, grow: 1200, level: 4 },
-    { id: 'pumpkin', name: 'قرع', emoji: '🎃', cost: 210, sell: 660, xp: 110, grow: 2700, level: 6 },
+    { id: 'wheat', name: 'قمح', cost: 6, sell: 14, xp: 4, grow: 20, level: 1 },
+    { id: 'carrot', name: 'جزر', cost: 15, sell: 38, xp: 9, grow: 60, level: 1 },
+    { id: 'tomato', name: 'طماطم', cost: 30, sell: 80, xp: 18, grow: 180, level: 2 },
+    { id: 'strawberry', name: 'فراولة', cost: 60, sell: 175, xp: 34, grow: 480, level: 3 },
+    { id: 'corn', name: 'ذرة', cost: 110, sell: 330, xp: 60, grow: 1200, level: 4 },
+    { id: 'pumpkin', name: 'قرع', cost: 210, sell: 660, xp: 110, grow: 2700, level: 6 },
 ];
 
 export const BUILDINGS: BuildingDef[] = [
-    { id: 'well', name: 'بئر', emoji: '💧', cost: 60, income: 9, every: 30, xp: 8, level: 1, blurb: 'يسقي الأرض ويمنحك عملات كل نصف دقيقة.' },
-    { id: 'house', name: 'بيت', emoji: '🏠', cost: 150, income: 24, every: 60, xp: 20, level: 1, blurb: 'أول بيت في قريتك، ودخله كل دقيقة.' },
-    { id: 'bakery', name: 'مخبز', emoji: '🥖', cost: 340, income: 58, every: 90, xp: 40, level: 2, blurb: 'يخبز من قمحك ويبيع الخبز.' },
-    { id: 'barn', name: 'حظيرة', emoji: '🐄', cost: 650, income: 115, every: 120, xp: 70, level: 3, blurb: 'حليب وجبن، ودخل أكبر.' },
-    { id: 'market', name: 'سوق', emoji: '🏪', cost: 1200, income: 230, every: 180, xp: 120, level: 4, blurb: 'أهل القرية يشترون منك كل يوم.' },
-    { id: 'cafe', name: 'مقهى', emoji: '☕', cost: 2200, income: 440, every: 240, xp: 200, level: 5, blurb: 'أجمل مكان في القرية، وأعلى دخلًا.' },
+    { id: 'well', name: 'بئر', cost: 60, income: 9, every: 30, xp: 8, level: 1, blurb: 'يسقي الأرض ويمنحك عملات كل نصف دقيقة.' },
+    { id: 'house', name: 'بيت', cost: 150, income: 24, every: 60, xp: 20, level: 1, blurb: 'أول بيت في قريتك، ودخله كل دقيقة.' },
+    { id: 'bakery', name: 'مخبز', cost: 340, income: 58, every: 90, xp: 40, level: 2, blurb: 'يخبز من قمحك ويبيع الخبز.' },
+    { id: 'barn', name: 'حظيرة', cost: 650, income: 115, every: 120, xp: 70, level: 3, blurb: 'حليب وجبن، ودخل أكبر.' },
+    { id: 'market', name: 'سوق', cost: 1200, income: 230, every: 180, xp: 120, level: 4, blurb: 'أهل القرية يشترون منك كل يوم.' },
+    { id: 'cafe', name: 'مقهى', cost: 2200, income: 440, every: 240, xp: 200, level: 5, blurb: 'أجمل مكان في القرية، وأعلى دخلًا.' },
 ];
 
 export const QUESTS: QuestDef[] = [

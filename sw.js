@@ -1,11 +1,12 @@
 /* Mazraati service worker: keep the game openable without a connection. */
-const CACHE = 'mazraati-v1';
+const CACHE = 'mazraati-v2';
 const SHELL = [
     './',
     './index.html',
     './app.js',
     './app.css',
     './manifest.webmanifest',
+    './icons/icon.svg',
     './icons/icon-192.png',
     './icons/icon-512.png',
     './icons/icon-maskable-512.png',

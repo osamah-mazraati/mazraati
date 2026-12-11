@@ -1,5 +1,6 @@
 import { levelProgress } from '../game/engine';
 import type { GameState } from '../game/types';
+import { CoinIcon, LevelIcon, XpIcon } from '../art/icons';
 
 /** Coins, level and the experience bar, always visible above the tabs. */
 export function Hud({ state }: { state: GameState }) {
@@ -10,17 +11,17 @@ export function Hud({ state }: { state: GameState }) {
         <div className="farm-hud">
             <div className="farm-hud-row">
                 <div className="farm-chip">
-                    <span aria-hidden="true">🪙</span>
-                    <span>{state.coins}</span>
+                    <CoinIcon className="chip-icon" />
+                    <span className="chip-value">{state.coins}</span>
                     <span className="farm-chip-label">عملة</span>
                 </div>
                 <div className="farm-chip">
-                    <span aria-hidden="true">⭐</span>
-                    <span>المستوى {state.level}</span>
+                    <LevelIcon className="chip-icon" />
+                    <span className="chip-value">المستوى {state.level}</span>
                 </div>
             </div>
             <div className="farm-xp-row">
-                <span className="farm-chip-label">الخبرة</span>
+                <XpIcon className="chip-icon chip-icon-sm" />
                 <div
                     className="farm-bar"
                     role="progressbar"

@@ -2,6 +2,7 @@ import { QUESTS } from '../game/content';
 import { coinsText, nextPlotUnlock, questProgress, upcomingUnlocks } from '../game/engine';
 import type { GameActions } from '../game/useGame';
 import type { GameState } from '../game/types';
+import { CheckIcon, CoinIcon, RewardIcon } from '../art/icons';
 
 interface Props {
     state: GameState;
@@ -36,7 +37,8 @@ export function QuestsTab({ state, actions }: Props) {
                             <div className="farm-quest-top">
                                 <span className="farm-quest-title">{quest.title}</span>
                                 <span className="farm-quest-reward">
-                                    <bdi>+{quest.reward}</bdi> عملة
+                                    <CoinIcon className="reward-icon" />
+                                    <bdi>+{quest.reward}</bdi>
                                 </span>
                             </div>
                             <div className="farm-bar">
@@ -52,7 +54,19 @@ export function QuestsTab({ state, actions }: Props) {
                                     disabled={!status.done || status.claimed}
                                     onClick={() => actions.claimQuest(quest.id, quest.reward, quest.title)}
                                 >
-                                    {status.claimed ? 'تم' : status.done ? 'خذ المكافأة' : 'لم تكتمل'}
+                                    {status.claimed ? (
+                                        <>
+                                            <CheckIcon className="quest-btn-icon" />
+                                            تم
+                                        </>
+                                    ) : status.done ? (
+                                        <>
+                                            <RewardIcon className="quest-btn-icon" />
+                                            خذ المكافأة
+                                        </>
+                                    ) : (
+                                        'لم تكتمل'
+                                    )}
                                 </button>
                             </div>
                         </div>

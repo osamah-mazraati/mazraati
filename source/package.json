@@ -1,8 +1,17 @@
 {
-  "name": "mazraati",
-  "private": true,
-  "version": "1.0.0",
-  "scripts": {
-    "build": "esbuild src/main.tsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=app.js"
-  }
+    "name": "mazraati",
+    "private": true,
+    "version": "1.0.0",
+    "scripts": {
+        "build": "esbuild src/main.tsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=../app.js",
+        "icons": "node art/make-icons.mjs"
+    },
+    "dependencies": {
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "esbuild": "^0.28.2",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "typescript": "^7.0.2"
+    }
 }

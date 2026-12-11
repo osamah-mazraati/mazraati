@@ -3,6 +3,9 @@ import { CROPS, CROPS_BY_ID } from '../game/content';
 import { coinsText, formatDuration, formatWait, nextPlotUnlock, plotStatus, plotUnlock } from '../game/engine';
 import type { GameActions, Toast } from '../game/useGame';
 import type { GameState } from '../game/types';
+import { CropArt, stageFor } from '../art/crops';
+import { EmptyFarmArt, LockedArt } from '../art/buildings';
+import { CoinIcon, HarvestIcon, PlantIcon } from '../art/icons';
 
 interface Props {
     state: GameState;
@@ -44,7 +47,7 @@ export function FarmTab({ state, now, toasts, actions }: Props) {
                                 onClick={() => actions.unlockPlot(index)}
                                 aria-label={`أرض مقفلة، تُفتح عند المستوى ${unlock.level} مقابل ${coinsText(unlock.cost)}`}
                             >
-                                <span className="farm-emoji" aria-hidden="true">🔒</span>
+                                <LockedArt className="tile-art" />
                                 <span className="farm-tile-strong">{levelShort ? 'مقفلة' : 'أرض جديدة'}</span>
                                 <span className="farm-tile-label">
                                     {levelShort ? `المستوى ${unlock.level}` : coinsText(unlock.cost)}
@@ -65,7 +68,7 @@ export function FarmTab({ state, now, toasts, actions }: Props) {
                                 onClick={() => setSeedTarget(index)}
                                 aria-label={`أرض فارغة رقم ${index + 1}، ازرع فيها`}
                             >
-                                <span className="farm-emoji" aria-hidden="true">+</span>
+                                <EmptyFarmArt className="tile-art" />
                                 <span className="farm-tile-strong">ازرع</span>
                             </button>
                         );
@@ -80,9 +83,13 @@ export function FarmTab({ state, now, toasts, actions }: Props) {
                                 onClick={() => actions.harvest(index)}
                                 aria-label={`احصد ${crop.name}`}
                             >
-                                <span className="farm-badge">+{crop.sell}</span>
-                                <span className="farm-emoji" aria-hidden="true">{crop.emoji}</span>
-                                <span className="farm-tile-strong">احصد</span>
+                                <span className="farm-badge">
+                                    <CoinIcon className="badge-icon" />
+                                    {crop.sell}
+                                </span>
+                                <CropArt id={crop.id} stage={3} className="tile-art" />
+                                <span className="farm-tile-strong">{crop.name}</span>
+                                <span className="farm-tile-action">احصد</span>
                             </button>
                         );
                     }
@@ -91,11 +98,16 @@ export function FarmTab({ state, now, toasts, actions }: Props) {
                         <button
                             key={index}
                             type="button"
-                            className="farm-tile"
+                            className="farm-tile is-growing"
                             onClick={() => setSeedTarget(null)}
                             aria-label={`${crop.name} ينمو، بقي ${formatDuration(status.remain)}`}
                         >
-                            <span className="farm-emoji" aria-hidden="true">{crop.emoji}</span>
+                            <CropArt
+                                id={crop.id}
+                                stage={stageFor(status.progress, false)}
+                                className="tile-art"
+                            />
+                            <span className="farm-tile-strong">{crop.name}</span>
                             <span className="farm-tile-time">{formatDuration(status.remain)}</span>
                             <span className="farm-tile-bar">
                                 <span style={{ width: `${Math.round(status.progress * 100)}%` }} />
@@ -109,19 +121,21 @@ export function FarmTab({ state, now, toasts, actions }: Props) {
             <div className="farm-row">
                 <button
                     type="button"
-                    className="farm-btn"
+                    className="farm-btn is-gold"
                     disabled={readyCount === 0}
                     onClick={() => actions.harvestAll()}
                 >
+                    <HarvestIcon className="btn-icon" />
                     {readyCount > 0 ? `احصد الكل (${readyCount})` : 'احصد الكل'}
                 </button>
                 <button
                     type="button"
-                    className="farm-btn is-ghost"
+                    className="farm-btn is-green"
                     disabled={emptyCount === 0 || state.coins < 6}
                     onClick={() => actions.plantAll('wheat')}
                 >
-                    ازرع قمحًا في الأراضي الفاضية
+                    <PlantIcon className="btn-icon" />
+                    ازرع قمحًا
                 </button>
             </div>
 
@@ -142,7 +156,7 @@ export function FarmTab({ state, now, toasts, actions }: Props) {
                                     setSeedTarget(null);
                                 }}
                             >
-                                <span className="farm-option-emoji" aria-hidden="true">{crop.emoji}</span>
+                                <CropArt id={crop.id} stage={3} className="option-art" />
                                 <span className="farm-option-body">
                                     <span className="farm-option-name">{crop.name}</span>
                                     <span className="farm-option-meta">
@@ -150,7 +164,14 @@ export function FarmTab({ state, now, toasts, actions }: Props) {
                                     </span>
                                 </span>
                                 <span className="farm-option-price">
-                                    {locked ? `المستوى ${crop.level}` : `${crop.cost} 🪙`}
+                                    {locked ? (
+                                        `المستوى ${crop.level}`
+                                    ) : (
+                                        <>
+                                            {crop.cost}
+                                            <CoinIcon className="price-icon" />
+                                        </>
+                                    )}
                                 </span>
                             </button>
                         );

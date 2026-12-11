@@ -31,13 +31,13 @@ Deploy from a branch > `main` / `/ (root)`. The game is then at
 
 | File | What it is |
 | --- | --- |
-| `index.html` | app shell, RTL Arabic, registers the service worker |
-| `app.js` | the whole game (React, bundled and minified, 169 KB) |
+| `index.html` | app shell, RTL Arabic, launch screen, registers the service worker |
+| `app.js` | the whole game (React, bundled and minified) |
 | `app.css` | styles |
 | `manifest.webmanifest` | app name, icons, `display: standalone` |
 | `sw.js` | offline cache of the app shell |
-| `icons/` | 192, 512 and maskable 512 icons |
-| `source/` | TypeScript source and build/test scripts (not needed to serve) |
+| `icons/` | `icon.svg` (vector), 192, 512, maskable 512, 180 (iOS), `splash.png` |
+| `source/` | TypeScript source, the SVG art, and build/test scripts (not needed to serve) |
 
 ## Rebuild from source
 
@@ -45,7 +45,26 @@ Deploy from a branch > `main` / `/ (root)`. The game is then at
 cd source
 npm install
 npm run build     # writes app.js and app.css into the folder above
+npm run icons     # re-renders icons/*.png from art/logo.svg (needs Chrome)
 ```
+
+## The art
+
+All illustrations are hand-drawn SVG in `source/src/art/`, bundled into
+`app.js` — no image files, no icon font, no external requests.
+
+| File | What it draws |
+| --- | --- |
+| `palette.ts` | the shared palette and outline settings |
+| `crops.tsx` | the six crops at four growth stages each (sprout, young, unripe, ripe) |
+| `buildings.tsx` | the six buildings, plus empty farm plot, empty town plot and locked plot |
+| `icons.tsx` | coin, XP, level, the three tab icons, harvest, plant, collect, upgrade, lock, check, reward |
+| `art/logo.svg` | the app icon and splash art, rasterised by `npm run icons` |
+
+Everything is drawn in a 64x64 box standing on y=58, with one 2px brown
+outline and light from the top left, so the whole set reads as one world.
+The game UI contains no emoji: `Crop` and `BuildingDef` no longer carry an
+`emoji` field at all.
 
 ## Install on Android
 

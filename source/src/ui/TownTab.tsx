@@ -11,6 +11,8 @@ import {
 } from '../game/engine';
 import type { GameActions, Toast } from '../game/useGame';
 import type { GameState } from '../game/types';
+import { BuildingArt, EmptyTownArt } from '../art/buildings';
+import { CoinIcon, CollectIcon, UpgradeIcon } from '../art/icons';
 
 interface Props {
     state: GameState;
@@ -51,14 +53,14 @@ export function TownTab({ state, now, toasts, actions }: Props) {
                             <button
                                 key={index}
                                 type="button"
-                                className="farm-tile is-empty is-town"
+                                className="farm-tile is-town is-empty"
                                 onClick={() => {
                                     setBuildTarget(index);
                                     setInfoTile(null);
                                 }}
                                 aria-label={`أرض فارغة في القرية رقم ${index + 1}، ابنِ فيها`}
                             >
-                                <span className="farm-emoji" aria-hidden="true">🏗️</span>
+                                <EmptyTownArt className="tile-art" />
                                 <span className="farm-tile-strong">ابنِ</span>
                             </button>
                         );
@@ -86,11 +88,16 @@ export function TownTab({ state, now, toasts, actions }: Props) {
                                     : `${def.name}، المستوى ${building.level}`
                             }
                         >
-                            {ready ? <span className="farm-badge">+{status.gain}</span> : null}
-                            <span className="farm-emoji" aria-hidden="true">{def.emoji}</span>
-                            <span className="farm-tile-strong">{def.name} {building.level}</span>
-                            <span className="farm-tile-time">
-                                {ready ? 'اجمع' : formatDuration(status.remain)}
+                            {ready ? (
+                                <span className="farm-badge">
+                                    <CoinIcon className="badge-icon" />
+                                    {status.gain}
+                                </span>
+                            ) : null}
+                            <BuildingArt id={building.id} className="tile-art" />
+                            <span className="farm-tile-strong">{def.name}</span>
+                            <span className={ready ? 'farm-tile-action' : 'farm-tile-time'}>
+                                {ready ? 'اجمع' : `${formatDuration(status.remain)} · مستوى ${building.level}`}
                             </span>
                         </button>
                     );
@@ -101,10 +108,11 @@ export function TownTab({ state, now, toasts, actions }: Props) {
             <div className="farm-row">
                 <button
                     type="button"
-                    className="farm-btn"
+                    className="farm-btn is-gold"
                     disabled={readyCount === 0}
                     onClick={() => actions.collectAll()}
                 >
+                    <CollectIcon className="btn-icon" />
                     {readyCount > 0 ? `اجمع الكل (${readyCount})` : 'اجمع الكل'}
                 </button>
             </div>
@@ -126,7 +134,7 @@ export function TownTab({ state, now, toasts, actions }: Props) {
                                     setBuildTarget(null);
                                 }}
                             >
-                                <span className="farm-option-emoji" aria-hidden="true">{building.emoji}</span>
+                                <BuildingArt id={building.id} className="option-art" />
                                 <span className="farm-option-body">
                                     <span className="farm-option-name">{building.name}</span>
                                     <span className="farm-option-meta">
@@ -134,7 +142,14 @@ export function TownTab({ state, now, toasts, actions }: Props) {
                                     </span>
                                 </span>
                                 <span className="farm-option-price">
-                                    {locked ? `المستوى ${building.level}` : `${building.cost} 🪙`}
+                                    {locked ? (
+                                        `المستوى ${building.level}`
+                                    ) : (
+                                        <>
+                                            {building.cost}
+                                            <CoinIcon className="price-icon" />
+                                        </>
+                                    )}
                                 </span>
                             </button>
                         );
@@ -147,8 +162,9 @@ export function TownTab({ state, now, toasts, actions }: Props) {
 
             {info && infoTile !== null ? (
                 <div className="farm-panel">
-                    <div className="farm-panel-title">
-                        {BUILDINGS_BY_ID[info.id].emoji} {BUILDINGS_BY_ID[info.id].name} · المستوى {info.level}
+                    <div className="farm-panel-title farm-panel-title-art">
+                        <BuildingArt id={info.id} className="panel-art" />
+                        {BUILDINGS_BY_ID[info.id].name} · المستوى {info.level}
                     </div>
                     <p className="farm-note">
                         {BUILDINGS_BY_ID[info.id].blurb} الدخل: {coinsText(incomeFor(BUILDINGS_BY_ID[info.id], info.level))} كل{' '}
@@ -157,13 +173,14 @@ export function TownTab({ state, now, toasts, actions }: Props) {
                     <div className="farm-row">
                         <button
                             type="button"
-                            className="farm-btn"
+                            className="farm-btn is-green"
                             disabled={info.level >= MAX_BUILDING_LEVEL || state.coins < upgradeCostFor(BUILDINGS_BY_ID[info.id], info.level)}
                             onClick={() => actions.upgrade(infoTile)}
                         >
+                            <UpgradeIcon className="btn-icon" />
                             {info.level >= MAX_BUILDING_LEVEL
                                 ? 'أقصى مستوى'
-                                : `ترقية · ${upgradeCostFor(BUILDINGS_BY_ID[info.id], info.level)} 🪙`}
+                                : `ترقية · ${upgradeCostFor(BUILDINGS_BY_ID[info.id], info.level)}`}
                         </button>
                         <button type="button" className="farm-btn is-ghost" onClick={() => setInfoTile(null)}>
                             تم
