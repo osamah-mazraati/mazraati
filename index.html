@@ -65,6 +65,12 @@
             // Registered from a tiny inline bootstrap so a failed script never
             // blocks the service worker; the app itself is cached on first load.
             if ('serviceWorker' in navigator) {
+                // A page that was already controlled reloads once when a new
+                // version takes over, so an update is never shown a load late.
+                var hadController = !!navigator.serviceWorker.controller;
+                navigator.serviceWorker.addEventListener('controllerchange', function () {
+                    if (hadController) location.reload();
+                });
                 window.addEventListener('load', function () {
                     navigator.serviceWorker.register('./sw.js').catch(function () {});
                 });

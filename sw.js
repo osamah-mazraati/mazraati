@@ -1,5 +1,7 @@
-/* Mazraati service worker: keep the game openable without a connection. */
-const CACHE = 'mazraati-v2';
+/* Mazraati service worker: keep the game openable without a connection.
+   Network first, cache as the fallback, so a new build shows up on the first
+   load after it is published and the game still opens offline. */
+const CACHE = 'mazraati-v3';
 const SHELL = [
     './',
     './index.html',
@@ -35,17 +37,18 @@ self.addEventListener('fetch', (event) => {
     if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
 
     event.respondWith(
-        caches.match(request).then((cached) => {
-            const network = fetch(request)
-                .then((response) => {
-                    if (response && response.ok) {
-                        const copy = response.clone();
-                        caches.open(CACHE).then((cache) => cache.put(request, copy));
-                    }
-                    return response;
-                })
-                .catch(() => cached || caches.match('./index.html'));
-            return cached || network;
-        }),
+        fetch(request)
+            .then((response) => {
+                if (response && response.ok) {
+                    const copy = response.clone();
+                    caches.open(CACHE).then((cache) => cache.put(request, copy));
+                }
+                return response;
+            })
+            .catch(() =>
+                caches
+                    .match(request)
+                    .then((cached) => cached || (request.mode === 'navigate' ? caches.match('./index.html') : undefined)),
+            ),
     );
 });
