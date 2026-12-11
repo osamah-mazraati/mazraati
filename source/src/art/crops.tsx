@@ -12,7 +12,7 @@ import { C, INK } from './palette';
 export type Stage = 0 | 1 | 2 | 3;
 
 const SW = 1.8;
-const STAGE_SCALE = [0.76, 0.87, 0.96, 1.06];
+const STAGE_SCALE = [0.84, 0.92, 1.0, 1.08];
 
 /** A pointed leaf with a centre vein, drawn pointing right from its origin. */
 function Leaf({
